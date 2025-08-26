@@ -172,10 +172,7 @@ async function handleRegisteredUserMessage(msg, bot, dbPool, userStates) {
       )
 
       // Отправляем сообщение о статусе
-      bot.sendMessage(
-        chatId,
-        'Уведомления о напоминаниях для звонков активированы.'
-      )
+      bot.sendMessage(chatId, 'Уведомления о напоминаниях для звонков активированы.')
       return // Завершить выполнение
     } catch (error) {
       console.error('Ошибка при обработке команды:', error)
