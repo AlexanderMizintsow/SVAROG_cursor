@@ -1,0 +1,295 @@
+.call-test-panel {
+  padding: 24px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+
+  .test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e0e0e0;
+
+    .test-title {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+  }
+
+  .test-settings {
+    padding: 20px;
+    height: 100%;
+
+    .settings-title {
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #34495e;
+      border-bottom: 1px solid #ecf0f1;
+      padding-bottom: 8px;
+    }
+
+    .test-controls {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .start-button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-weight: 600;
+        padding: 12px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        &:disabled {
+          background: #bdc3c7;
+          transform: none;
+          box-shadow: none;
+        }
+      }
+
+      .stop-button {
+        border-color: #e74c3c;
+        color: #e74c3c;
+        font-weight: 600;
+        padding: 12px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #e74c3c;
+          color: white;
+          transform: translateY(-2px);
+        }
+
+        &:disabled {
+          border-color: #bdc3c7;
+          color: #bdc3c7;
+          transform: none;
+        }
+      }
+
+      .reset-button {
+        border-color: #95a5a6;
+        color: #95a5a6;
+        font-weight: 600;
+        padding: 12px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #95a5a6;
+          color: white;
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+
+  .test-progress {
+    padding: 20px;
+    height: 100%;
+
+    .progress-title {
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #34495e;
+      border-bottom: 1px solid #ecf0f1;
+      padding-bottom: 8px;
+    }
+
+    .test-stepper {
+      .active-step {
+        .MuiStepLabel-label {
+          color: #2c3e50;
+          font-weight: 600;
+        }
+      }
+
+      .MuiStepLabel-root {
+        .MuiStepLabel-iconContainer {
+          .MuiStepIcon-root {
+            color: #bdc3c7;
+
+            &.Mui-active {
+              color: #3498db;
+            }
+
+            &.Mui-completed {
+              color: #27ae60;
+            }
+          }
+        }
+      }
+    }
+
+    .test-timer {
+      margin-top: 20px;
+      padding: 16px;
+      background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+      border-radius: 8px;
+      text-align: center;
+      color: white;
+
+      .timer-text {
+        color: white;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .test-log {
+    padding: 20px;
+    height: 100%;
+
+    .log-title {
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #34495e;
+      border-bottom: 1px solid #ecf0f1;
+      padding-bottom: 8px;
+    }
+
+    .log-content {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      border: 1px solid #e9ecef;
+
+      .no-logs {
+        text-align: center;
+        font-style: italic;
+        color: #6c757d;
+      }
+
+      .log-entry {
+        padding: 8px 12px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        border-left: 4px solid #dee2e6;
+
+        &.success {
+          background: #d4edda;
+          border-left-color: #28a745;
+          color: #155724;
+        }
+
+        &.error {
+          background: #f8d7da;
+          border-left-color: #dc3545;
+          color: #721c24;
+        }
+
+        &.warning {
+          background: #fff3cd;
+          border-left-color: #ffc107;
+          color: #856404;
+        }
+
+        &.info {
+          background: #d1ecf1;
+          border-left-color: #17a2b8;
+          color: #0c5460;
+        }
+
+        .log-timestamp {
+          display: block;
+          font-weight: 600;
+          margin-bottom: 4px;
+          opacity: 0.8;
+        }
+
+        .log-message {
+          margin: 0;
+          font-size: 14px;
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .clear-log-button {
+      border-color: #6c757d;
+      color: #6c757d;
+      font-weight: 500;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #6c757d;
+        color: white;
+      }
+    }
+  }
+
+  .test-info {
+    margin-top: 24px;
+
+    .info-alert {
+      .MuiAlert-message {
+        .MuiTypography-body2 {
+          margin-bottom: 4px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+  }
+
+  // Анимации
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .test-stepper .MuiStepLabel-iconContainer .MuiStepIcon-root.Mui-active {
+    animation: pulse 2s infinite;
+  }
+
+  // Адаптивность
+  @media (max-width: 960px) {
+    .test-settings,
+    .test-progress,
+    .test-log {
+      margin-bottom: 16px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding: 16px;
+
+    .test-header {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .test-controls {
+      .start-button,
+      .stop-button,
+      .reset-button {
+        padding: 10px;
+      }
+    }
+  }
+}
+
+

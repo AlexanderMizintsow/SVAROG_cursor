@@ -19,7 +19,7 @@ const Menu = ({ title, menuItems }) => {
 
   const navigate = useNavigate()
   const handleMissedCountClick = () => {
-    navigate('/notifications-asterisk-missed-calls')
+    navigate('/asterisk?tab=missed')
   }
 
   const userId = user ? user.id : null

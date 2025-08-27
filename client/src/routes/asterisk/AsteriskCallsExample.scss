@@ -1,0 +1,412 @@
+.asterisk-calls-container {
+  width: 100%;
+  height: calc(100vh - 200px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// Заголовок
+.asterisk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+  border-radius: 12px;
+  color: white;
+
+  .header-title {
+    font-weight: 600;
+    color: white;
+    margin: 0;
+  }
+
+  .crm-toggle {
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 16px;
+
+      .toggle-input {
+        display: none;
+      }
+
+      .toggle-slider {
+        position: relative;
+        width: 50px;
+        height: 24px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+
+        &:before {
+          content: '';
+          position: absolute;
+          top: 2px;
+          left: 2px;
+          width: 20px;
+          height: 20px;
+          background: white;
+          border-radius: 50%;
+          transition: all 0.3s ease;
+        }
+      }
+
+      .toggle-input:checked + .toggle-slider {
+        background: #4caf50;
+
+        &:before {
+          transform: translateX(26px);
+        }
+      }
+
+      &:hover .toggle-slider {
+        background: rgba(255, 255, 255, 0.4);
+
+        &:before {
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+      }
+    }
+  }
+}
+
+// Секция CRM
+.crm-section {
+  margin-bottom: 24px;
+  border: 2px solid #e3f2fd;
+  border-radius: 12px;
+  overflow: hidden;
+
+  // Анимация появления
+  animation: slideDown 0.3s ease-out;
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+// Секция вкладок
+.tabs-section {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  .asterisk-tabs {
+    background: #f5f5f5;
+    border-bottom: 1px solid #e0e0e0;
+
+    .MuiTab-root {
+      font-weight: 600;
+      text-transform: none;
+      font-size: 16px;
+      color: #666;
+
+      &.Mui-selected {
+        color: #1976d2;
+        background: white;
+      }
+
+      &:hover {
+        color: #1976d2;
+        background: rgba(25, 118, 210, 0.04);
+      }
+    }
+
+    .MuiTabs-indicator {
+      background: #1976d2;
+      height: 3px;
+    }
+  }
+
+  .tab-content {
+    flex: 1;
+    overflow: auto;
+
+    .tab-panel {
+      padding: 24px;
+      min-height: 400px;
+      height: 100%;
+    }
+  }
+}
+
+// Адаптивность
+@media (max-width: 768px) {
+  .asterisk-calls-container {
+    padding: 16px;
+  }
+
+  .asterisk-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    padding: 16px;
+
+    .header-title {
+      font-size: 24px;
+    }
+
+    .crm-toggle {
+      .toggle-label {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .crm-section {
+    margin-bottom: 16px;
+  }
+
+  .tabs-section {
+    .asterisk-tabs {
+      .MuiTab-root {
+        font-size: 14px;
+        padding: 12px 8px;
+      }
+    }
+
+    .tab-content {
+      .tab-panel {
+        padding: 16px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .asterisk-calls-container {
+    padding: 12px;
+  }
+
+  .asterisk-header {
+    padding: 12px;
+
+    .header-title {
+      font-size: 20px;
+    }
+
+    .crm-toggle {
+      .toggle-label {
+        font-size: 13px;
+
+        .toggle-slider {
+          width: 40px;
+          height: 20px;
+
+          &:before {
+            width: 16px;
+            height: 16px;
+          }
+        }
+
+        .toggle-input:checked + .toggle-slider:before {
+          transform: translateX(20px);
+        }
+      }
+    }
+  }
+
+  .tabs-section {
+    .asterisk-tabs {
+      .MuiTab-root {
+        font-size: 13px;
+        padding: 10px 6px;
+      }
+    }
+
+    .tab-content {
+      .tab-panel {
+        padding: 12px;
+      }
+    }
+  }
+}
+
+// Темная тема
+@media (prefers-color-scheme: dark) {
+  .asterisk-calls-container {
+    background: #1e1e1e;
+    color: white;
+
+    // Темная тема для скроллбара
+    &::-webkit-scrollbar-track {
+      background: #3d3d3d;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #666;
+      border-color: #3d3d3d;
+
+      &:hover {
+        background: #888;
+      }
+    }
+
+    scrollbar-color: #666 #3d3d3d;
+  }
+
+  .tab-content {
+    // Темная тема для скроллбара вкладок
+    &::-webkit-scrollbar-track {
+      background: #3d3d3d;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #666;
+      border-color: #3d3d3d;
+
+      &:hover {
+        background: #888;
+      }
+    }
+
+    scrollbar-color: #666 #3d3d3d;
+  }
+
+  .asterisk-header {
+    background: linear-gradient(135deg, #0d47a1 0%, #0a3d91 100%);
+  }
+
+  .tabs-section {
+    background: #2d2d2d;
+
+    .asterisk-tabs {
+      background: #3d3d3d;
+      border-bottom-color: #444;
+
+      .MuiTab-root {
+        color: #ccc;
+
+        &.Mui-selected {
+          color: #90caf9;
+          background: #2d2d2d;
+        }
+
+        &:hover {
+          color: #90caf9;
+          background: rgba(144, 202, 249, 0.08);
+        }
+      }
+    }
+
+    .tab-content {
+      .tab-panel {
+        background: #2d2d2d;
+      }
+    }
+  }
+
+  .crm-section {
+    border-color: #1a237e;
+  }
+}
+
+// Скроллбар
+.asterisk-calls-container {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+    margin: 4px 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+    border: 2px solid #f1f1f1;
+
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+}
+
+.tab-content {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+    margin: 2px 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+    border: 1px solid #f1f1f1;
+
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+}
+
+// Анимации для плавных переходов
+.asterisk-calls-container * {
+  transition: all 0.2s ease;
+}
+
+// Стили для состояния загрузки
+.asterisk-calls-container.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+// Стили для состояния ошибки
+.asterisk-calls-container.error {
+  .asterisk-header {
+    background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+  }
+}
+
+// Улучшенные стили для переключателя
+.crm-toggle .toggle-label {
+  user-select: none;
+
+  &:active .toggle-slider:before {
+    transform: scale(0.9);
+  }
+}
+
+// Стили для фокуса
+.crm-toggle .toggle-input:focus + .toggle-slider {
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.3);
+}
+
+// Стили для отключенного состояния
+.crm-toggle .toggle-input:disabled + .toggle-slider {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

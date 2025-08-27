@@ -1,0 +1,36 @@
+{
+  "name": "test-notifications-display",
+  "version": "1.0.0",
+  "description": "Тест отображения уведомлений для разных пользователей",
+  "main": "test-notifications-display.js",
+  "scripts": {
+    "test": "node test-notifications-display.js",
+    "test:db": "node -e \"require('./test-notifications-display.js').testDatabaseConnection()\"",
+    "test:users": "node -e \"require('./test-notifications-display.js').testUsersExist()\"",
+    "test:109": "node -e \"require('./test-notifications-display.js').testCallTo109()\"",
+    "test:108": "node -e \"require('./test-notifications-display.js').testCallTo108()\"",
+    "test:logic": "node -e \"require('./test-notifications-display.js').testRecipientLogic()\"",
+    "test:client": "node -e \"require('./test-notifications-display.js').simulateClientBehavior()\"",
+    "test:cleanup": "node -e \"require('./test-notifications-display.js').cleanupTestData()\"",
+    "start": "npm test"
+  },
+  "keywords": [
+    "crm",
+    "calls",
+    "notifications",
+    "testing",
+    "postgresql",
+    "user-109",
+    "user-108"
+  ],
+  "author": "Svarog Team",
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.11.3",
+    "node-fetch": "^2.6.7"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
+

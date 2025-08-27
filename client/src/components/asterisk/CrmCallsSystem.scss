@@ -1,0 +1,628 @@
+.crm-calls-system {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// Заголовок системы
+.crm-header {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .header-icon {
+        font-size: 32px;
+        color: #ffffff;
+      }
+
+      .header-title {
+        font-weight: 600;
+        color: white;
+        margin: 0;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .connection-status {
+        font-weight: 500;
+      }
+
+      .disable-button {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.2);
+          border-color: rgba(255, 255, 255, 0.5);
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+}
+
+// Сетка статуса
+.status-grid {
+  margin-bottom: 24px;
+
+  .status-card {
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+
+      .status-icon {
+        font-size: 32px;
+
+        &.incoming {
+          color: #ff9800;
+          animation: pulse 2s infinite;
+        }
+
+        &.active {
+          color: #4caf50;
+          animation: pulse 2s infinite;
+        }
+
+        &.timer {
+          color: #2196f3;
+        }
+      }
+
+      .status-info {
+        flex: 1;
+
+        .status-title {
+          font-weight: 600;
+          color: #1976d2;
+          margin-bottom: 4px;
+        }
+
+        .status-value {
+          color: #666;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+// Информация о системе
+.system-info {
+  margin-bottom: 24px;
+  padding: 24px;
+
+  .info-title {
+    font-weight: 600;
+    color: #1976d2;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e3f2fd;
+  }
+
+  .info-grid {
+    .info-section {
+      .section-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 16px;
+      }
+
+      .features-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+          position: relative;
+          padding: 8px 0 8px 24px;
+          color: #555;
+          font-size: 14px;
+
+          &:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 16px;
+          }
+
+          &:not(:last-child) {
+            border-bottom: 1px solid #f0f0f0;
+          }
+        }
+      }
+
+      .settings-list {
+        .setting-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 12px 0;
+          border-bottom: 1px solid #f0f0f0;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          .setting-label {
+            color: #555;
+            font-size: 14px;
+            flex: 1;
+            margin-right: 16px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Панель отключенной системы
+.crm-disabled-panel {
+  text-align: center;
+  padding: 60px 40px;
+  background: #f5f5f5;
+
+  .disabled-content {
+    .disabled-icon {
+      font-size: 64px;
+      color: #ccc;
+      margin-bottom: 24px;
+    }
+
+    .disabled-title {
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .disabled-description {
+      color: #888;
+      margin-bottom: 32px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .enable-button {
+      background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(76, 175, 80, 0.3);
+      }
+    }
+  }
+}
+
+// Инструкции по отключению
+.disable-instructions {
+  padding: 20px;
+  background: #fff3e0;
+  border-left: 4px solid #ff9800;
+
+  .instructions-text {
+    color: #e65100;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+
+    code {
+      background: rgba(255, 152, 0, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+  }
+}
+
+// Обработка ошибок
+.error-alert {
+  margin-bottom: 24px;
+}
+
+// Анимации
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Адаптивность
+@media (max-width: 768px) {
+  .crm-calls-system {
+    padding: 16px;
+  }
+
+  .crm-header {
+    .header-content {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+
+      .header-left {
+        justify-content: center;
+      }
+
+      .header-right {
+        justify-content: center;
+      }
+    }
+  }
+
+  .status-grid {
+    .status-card {
+      margin-bottom: 16px;
+
+      .status-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+
+        .status-icon {
+          font-size: 28px;
+        }
+      }
+    }
+  }
+
+  .system-info {
+    padding: 20px;
+
+    .info-grid {
+      .info-section {
+        margin-bottom: 24px;
+
+        .settings-list {
+          .setting-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+
+            .setting-label {
+              margin-right: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .crm-disabled-panel {
+    padding: 40px 20px;
+
+    .disabled-content {
+      .disabled-icon {
+        font-size: 48px;
+      }
+
+      .enable-button {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .crm-calls-system {
+    padding: 12px;
+  }
+
+  .crm-header {
+    .header-content {
+      padding: 16px 20px;
+
+      .header-left {
+        .header-title {
+          font-size: 20px;
+        }
+      }
+    }
+  }
+
+  .status-grid {
+    .status-card {
+      .status-content {
+        padding: 16px;
+
+        .status-icon {
+          font-size: 24px;
+        }
+
+        .status-info {
+          .status-title {
+            font-size: 16px;
+          }
+
+          .status-value {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+  }
+
+  .system-info {
+    padding: 16px;
+
+    .info-title {
+      font-size: 18px;
+    }
+
+    .info-grid {
+      .info-section {
+        .section-title {
+          font-size: 16px;
+        }
+
+        .features-list {
+          li {
+            font-size: 13px;
+            padding: 6px 0 6px 20px;
+          }
+        }
+
+        .settings-list {
+          .setting-item {
+            .setting-label {
+              font-size: 13px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Темная тема
+@media (prefers-color-scheme: dark) {
+  .crm-calls-system {
+    background: #1e1e1e;
+    color: white;
+  }
+
+  .crm-header {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  }
+
+  .status-card {
+    background: #2d2d2d !important;
+    color: white;
+
+    .status-info {
+      .status-title {
+        color: #90caf9 !important;
+      }
+
+      .status-value {
+        color: #ccc !important;
+      }
+    }
+  }
+
+  .system-info {
+    background: #2d2d2d !important;
+    color: white;
+
+    .info-title {
+      color: #90caf9 !important;
+      border-bottom-color: #1a237e !important;
+    }
+
+    .info-section {
+      .section-title {
+        color: #e3f2fd !important;
+      }
+
+      .features-list {
+        li {
+          color: #ccc !important;
+          border-bottom-color: #444 !important;
+
+          &:before {
+            color: #81c784 !important;
+          }
+        }
+      }
+
+      .settings-list {
+        .setting-item {
+          border-bottom-color: #444 !important;
+
+          .setting-label {
+            color: #ccc !important;
+          }
+        }
+      }
+    }
+  }
+
+  .crm-disabled-panel {
+    background: #2d2d2d !important;
+
+    .disabled-content {
+      .disabled-icon {
+        color: #666 !important;
+      }
+
+      .disabled-title {
+        color: #ccc !important;
+      }
+
+      .disabled-description {
+        color: #aaa !important;
+      }
+    }
+  }
+
+  .disable-instructions {
+    background: #3e2723 !important;
+    border-left-color: #ff8a65 !important;
+
+    .instructions-text {
+      color: #ffcc02 !important;
+
+      code {
+        background: rgba(255, 138, 101, 0.2) !important;
+      }
+    }
+  }
+}
+
+// Кнопка настроек
+.settings-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+  }
+}
+
+// Панель настроек
+.crm-settings {
+  margin-bottom: 24px;
+  padding: 24px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+
+  .settings-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 12px;
+  }
+
+  .setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .setting-label {
+      font-weight: 500;
+      color: #495057;
+    }
+
+    .setting-input,
+    .setting-select {
+      padding: 8px 12px;
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      font-size: 14px;
+      background: white;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+      }
+    }
+
+    .setting-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: #667eea;
+    }
+  }
+}
+
+// Вкладки системы
+.crm-tabs {
+  margin-bottom: 24px;
+
+  .system-tabs {
+    .MuiTab-root {
+      font-weight: 600;
+      text-transform: none;
+      min-height: 64px;
+
+      .MuiTab-iconWrapper {
+        margin-bottom: 4px;
+      }
+    }
+
+    .Mui-selected {
+      color: #667eea;
+    }
+
+    .MuiTabs-indicator {
+      background-color: #667eea;
+      height: 3px;
+    }
+  }
+
+  .tab-content {
+    padding: 24px;
+
+    .tab-panel {
+      .statistics-panel {
+        padding: 24px;
+        text-align: center;
+
+        .statistics-title {
+          font-weight: 600;
+          margin-bottom: 16px;
+          color: #2c3e50;
+        }
+      }
+    }
+  }
+}

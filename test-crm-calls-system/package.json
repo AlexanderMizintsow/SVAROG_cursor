@@ -1,0 +1,34 @@
+{
+  "name": "test-crm-calls-system",
+  "version": "1.0.0",
+  "description": "Тестовый скрипт для проверки CRM системы звонков",
+  "main": "test-crm-calls-system.js",
+  "scripts": {
+    "test": "node test-crm-calls-system.js",
+    "test:db": "node -e \"require('./test-crm-calls-system.js').testDatabaseConnection()\"",
+    "test:user": "node -e \"require('./test-crm-calls-system.js').testUser109Exists()\"",
+    "test:crm": "node -e \"require('./test-crm-calls-system.js').testCrmServer()\"",
+    "test:incoming": "node -e \"require('./test-crm-calls-system.js').testIncomingCall()\"",
+    "test:answered": "node -e \"require('./test-crm-calls-system.js').testCallAnswered()\"",
+    "test:ended": "node -e \"require('./test-crm-calls-system.js').testCallEnded()\"",
+    "test:crm-actions": "node -e \"require('./test-crm-calls-system.js').testCrmActions()\"",
+    "test:final": "node -e \"require('./test-crm-calls-system.js').checkFinalState()\"",
+    "start": "npm test"
+  },
+  "keywords": [
+    "crm",
+    "calls",
+    "asterisk",
+    "testing",
+    "postgresql"
+  ],
+  "author": "Svarog Team",
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.11.3",
+    "node-fetch": "^2.6.7"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

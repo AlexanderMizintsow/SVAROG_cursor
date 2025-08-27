@@ -1,0 +1,561 @@
+.active-call-modal {
+  .MuiModal-root {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.active-call-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 95%;
+  max-width: 1400px;
+  max-height: 90vh;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  padding: 0;
+  outline: none;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -60%);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+.active-call-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+  transition: background 0.3s ease;
+
+  &.call-ended {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  }
+
+  .call-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .phone-icon {
+      font-size: 28px;
+      animation: pulse 2s infinite;
+
+      &.active {
+        color: #ffffff;
+      }
+
+      &.ended {
+        color: #ffffff;
+        animation: none;
+        opacity: 0.8;
+      }
+    }
+
+    .status-text {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .call-timer {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+
+      .MuiChip-icon {
+        color: white;
+      }
+    }
+  }
+
+  .call-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .pause-button {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      &.paused {
+        background: rgba(255, 193, 7, 0.3);
+      }
+    }
+
+    .close-button {
+      color: white;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .close-completed-button {
+      color: white;
+      border-color: rgba(255, 255, 255, 0.5);
+      font-weight: 500;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: white;
+      }
+    }
+  }
+}
+
+.active-call-body {
+  padding: 24px;
+  height: calc(90vh - 120px);
+  overflow-y: scroll;
+  overflow-x: hidden;
+
+  .panel-title {
+    font-weight: 600;
+    color: #1976d2;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e3f2fd;
+  }
+}
+
+// Панель управления звонком
+.call-control-panel {
+  padding: 20px;
+  height: fit-content;
+
+  .call-info {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #f5f5f5;
+    border-radius: 8px;
+
+    .caller-number,
+    .receiver-number {
+      margin-bottom: 8px;
+      color: #666;
+      font-weight: 500;
+    }
+  }
+
+  .control-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .control-button {
+      height: 48px;
+      font-weight: 500;
+      border-radius: 8px;
+      text-transform: none;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .end-call-button {
+      height: 56px;
+      font-weight: 600;
+      font-size: 16px;
+      text-transform: none;
+      border-radius: 8px;
+      margin-top: 8px;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(244, 67, 54, 0.3);
+      }
+    }
+  }
+}
+
+// Панель основных данных
+.call-data-panel {
+  padding: 20px;
+  height: fit-content;
+
+  .save-button {
+    height: 48px;
+    font-weight: 600;
+    text-transform: none;
+    border-radius: 8px;
+    margin-top: 16px;
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+
+    &:hover {
+      background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+    }
+  }
+}
+
+// Панель клиента
+.customer-panel {
+  padding: 20px;
+  height: fit-content;
+}
+
+// Панель тегов
+.tags-panel {
+  padding: 20px;
+
+  .add-tag-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    .tag-colors {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+
+      .color-option {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.2s ease;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+
+        &.selected {
+          border-color: #333;
+          transform: scale(1.2);
+        }
+      }
+    }
+  }
+
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .tag-chip {
+      margin: 2px;
+
+      .MuiChip-deleteIcon {
+        color: #666;
+
+        &:hover {
+          color: #f44336;
+        }
+      }
+    }
+  }
+}
+
+// Панель напоминаний
+.reminders-panel {
+  padding: 20px;
+
+  .reminder-button {
+    height: 48px;
+    font-weight: 500;
+    text-transform: none;
+    border-radius: 8px;
+    margin-top: 16px;
+    border-color: #ff9800;
+    color: #ff9800;
+
+    &:hover {
+      background: #ff9800;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
+    }
+  }
+}
+
+// Анимации
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Адаптивность
+@media (max-width: 1200px) {
+  .active-call-content {
+    width: 98%;
+    max-width: 1000px;
+  }
+
+  .active-call-body {
+    .MuiGrid-container {
+      .MuiGrid-item {
+        margin-bottom: 16px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .active-call-content {
+    width: 98%;
+    max-height: 95vh;
+    max-width: 95vw;
+  }
+
+  .active-call-header {
+    padding: 16px 20px;
+
+    .call-status {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+
+      .call-timer {
+        font-size: 12px;
+      }
+    }
+
+    .call-controls {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+
+  .active-call-body {
+    padding: 16px;
+    height: calc(95vh - 140px);
+    overflow-y: scroll;
+
+    .MuiGrid-container {
+      .MuiGrid-item {
+        width: 100%;
+        margin-bottom: 16px;
+      }
+    }
+  }
+
+  .call-control-panel,
+  .call-data-panel,
+  .customer-panel,
+  .tags-panel,
+  .reminders-panel {
+    padding: 16px;
+  }
+
+  .control-buttons {
+    .control-button,
+    .end-call-button {
+      height: 44px;
+      font-size: 14px;
+    }
+  }
+
+  .save-button,
+  .reminder-button {
+    height: 44px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .active-call-content {
+    width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .active-call-header {
+    padding: 12px 16px;
+
+    .call-status {
+      .status-text {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .active-call-body {
+    padding: 12px;
+    height: calc(100vh - 160px);
+    overflow-y: scroll;
+  }
+
+  .call-control-panel,
+  .call-data-panel,
+  .customer-panel,
+  .tags-panel,
+  .reminders-panel {
+    padding: 12px;
+  }
+}
+
+// Темная тема
+@media (prefers-color-scheme: dark) {
+  .active-call-content {
+    background: #1e1e1e;
+    color: white;
+  }
+
+  .active-call-header {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  }
+
+  .call-control-panel,
+  .call-data-panel,
+  .customer-panel,
+  .tags-panel,
+  .reminders-panel {
+    background: #2d2d2d;
+    color: white;
+
+    .panel-title {
+      color: #90caf9;
+      border-bottom-color: #1a237e;
+    }
+  }
+
+  .call-info {
+    background: #3d3d3d !important;
+
+    .caller-number,
+    .receiver-number {
+      color: #ccc !important;
+    }
+  }
+
+  .MuiTextField-root {
+    .MuiInputLabel-root {
+      color: #ccc;
+    }
+
+    .MuiOutlinedInput-root {
+      .MuiOutlinedInput-notchedOutline {
+        border-color: #555;
+      }
+
+      &:hover .MuiOutlinedInput-notchedOutline {
+        border-color: #90caf9;
+      }
+
+      &.Mui-focused .MuiOutlinedInput-notchedOutline {
+        border-color: #90caf9;
+      }
+    }
+  }
+
+  .MuiFormControl-root {
+    .MuiInputLabel-root {
+      color: #ccc;
+    }
+
+    .MuiOutlinedInput-root {
+      .MuiOutlinedInput-notchedOutline {
+        border-color: #555;
+      }
+
+      &:hover .MuiOutlinedInput-notchedOutline {
+        border-color: #90caf9;
+      }
+
+      &.Mui-focused .MuiOutlinedInput-notchedOutline {
+        border-color: #90caf9;
+      }
+    }
+  }
+
+  .MuiSelect-select {
+    color: white !important;
+  }
+
+  .MuiMenuItem-root {
+    color: white;
+
+    &:hover {
+      background: #3d3d3d;
+    }
+  }
+}
+
+// Скроллбар
+.active-call-body {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+
+  // Принудительно показываем скроллбар
+  &::-webkit-scrollbar {
+    width: 10px;
+    display: block;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+    margin: 4px 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+    border: 2px solid #f1f1f1;
+
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+
+  // Принудительно показываем скроллбар в WebKit браузерах
+  &::-webkit-scrollbar:vertical {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar:horizontal {
+    height: 10px;
+  }
+}
+
+// Темная тема для скроллбара
+@media (prefers-color-scheme: dark) {
+  .active-call-body::-webkit-scrollbar-track {
+    background: #3d3d3d;
+  }
+
+  .active-call-body::-webkit-scrollbar-thumb {
+    background: #666;
+    border-color: #3d3d3d;
+
+    &:hover {
+      background: #888;
+    }
+  }
+
+  .active-call-body {
+    scrollbar-color: #666 #3d3d3d;
+  }
+}

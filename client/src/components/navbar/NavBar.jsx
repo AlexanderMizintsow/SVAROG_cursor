@@ -109,24 +109,9 @@ const NavBar = () => {
       icon: DiAsterisk,
       subMenuItems: [
         {
-          name: 'Пропущенные звонки',
-          icon: MdPhoneMissed,
-          link: '/notifications-asterisk-missed-calls',
-        },
-        {
-          name: 'Обработанные звонки',
-          icon: BsTelephonePlus,
-          link: '/notifications-asterisk-processed-calls',
-        },
-        {
-          name: 'Принятые звонки',
-          icon: SlCallIn,
-          link: '/notifications-asterisk-accepted-calls',
-        },
-        {
-          name: 'Настройки',
-          icon: FiSettings,
-          link: '/notifications-asterisk-calls-settings',
+          name: 'Управление звонками',
+          icon: DiAsterisk,
+          link: '/asterisk',
         },
       ],
     },

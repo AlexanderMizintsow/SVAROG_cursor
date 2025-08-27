@@ -6,6 +6,8 @@ class CronManager {
     this.jobs = new Map()
     this.jobStatus = new Map()
     this.healthCheckInterval = null
+    this.dbHealthCheckInterval = null
+    this.isDbHealthy = true
   }
 
   // Добавление cron-задачи
@@ -32,6 +34,7 @@ class CronManager {
       lastError: null,
       errorCount: 0,
       isRunning: false,
+      consecutiveFailures: 0,
     })
 
     // Обработка ошибок cron-задачи
@@ -40,6 +43,7 @@ class CronManager {
       this.updateJobStatus(name, {
         lastError: new Date(),
         errorCount: this.jobStatus.get(name).errorCount + 1,
+        consecutiveFailures: this.jobStatus.get(name).consecutiveFailures + 1,
       })
     })
 
@@ -57,6 +61,17 @@ class CronManager {
       return
     }
 
+    // Проверяем здоровье БД перед выполнением
+    if (!this.isDbHealthy) {
+      console.warn(`[CRON_MANAGER][${name}] База данных недоступна, пропускаем выполнение`)
+      this.updateJobStatus(name, {
+        lastError: new Date(),
+        errorCount: status.errorCount + 1,
+        consecutiveFailures: status.consecutiveFailures + 1,
+      })
+      return
+    }
+
     status.isRunning = true
     status.lastRun = new Date()
 
@@ -66,15 +81,19 @@ class CronManager {
       await task()
       status.lastSuccess = new Date()
       status.errorCount = 0
+      status.consecutiveFailures = 0
       console.log(`[CRON_MANAGER][${name}] Выполнение завершено успешно`)
     } catch (error) {
       status.lastError = new Date()
       status.errorCount++
+      status.consecutiveFailures++
       console.error(`[CRON_MANAGER][${name}] Ошибка выполнения:`, error.message)
 
       // Если много ошибок подряд, логируем предупреждение
-      if (status.errorCount >= 3) {
-        console.warn(`[CRON_MANAGER][${name}] Критическое количество ошибок: ${status.errorCount}`)
+      if (status.consecutiveFailures >= 3) {
+        console.warn(
+          `[CRON_MANAGER][${name}] Критическое количество последовательных ошибок: ${status.consecutiveFailures}`
+        )
       }
     } finally {
       status.isRunning = false
@@ -156,6 +175,36 @@ class CronManager {
     console.log('[CRON_MANAGER] Мониторинг здоровья задач запущен')
   }
 
+  // Запуск проверки здоровья БД
+  startDbHealthCheck() {
+    if (this.dbHealthCheckInterval) {
+      clearInterval(this.dbHealthCheckInterval)
+    }
+
+    this.dbHealthCheckInterval = setInterval(async () => {
+      await this.checkDbHealth()
+    }, 2 * 60 * 1000) // Проверка каждые 2 минуты
+
+    console.log('[CRON_MANAGER] Мониторинг здоровья БД запущен')
+  }
+
+  // Проверка здоровья БД
+  async checkDbHealth() {
+    try {
+      const { checkPoolHealth } = require('../database/db')
+      this.isDbHealthy = await checkPoolHealth()
+
+      if (!this.isDbHealthy) {
+        console.warn('[CRON_MANAGER] База данных недоступна, CRON задачи будут пропущены')
+      } else {
+        console.log('[CRON_MANAGER] База данных доступна')
+      }
+    } catch (error) {
+      console.error('[CRON_MANAGER] Ошибка проверки здоровья БД:', error.message)
+      this.isDbHealthy = false
+    }
+  }
+
   // Проверка здоровья задач
   checkJobsHealth() {
     const now = new Date()
@@ -181,9 +230,9 @@ class CronManager {
       }
 
       // Проверяем, не было ли критических ошибок
-      if (status.errorCount >= 5) {
+      if (status.consecutiveFailures >= 5) {
         console.error(
-          `[CRON_MANAGER][${name}] Критическое количество ошибок: ${status.errorCount}, перезапуск задачи`
+          `[CRON_MANAGER][${name}] Критическое количество последовательных ошибок: ${status.consecutiveFailures}, перезапуск задачи`
         )
         this.restartJob(name)
       }
@@ -199,7 +248,10 @@ class CronManager {
       job.stop()
       setTimeout(() => {
         job.start()
-        this.updateJobStatus(name, { errorCount: 0 })
+        this.updateJobStatus(name, {
+          errorCount: 0,
+          consecutiveFailures: 0,
+        })
         console.log(`[CRON_MANAGER] Задача ${name} перезапущена`)
       }, 1000) // Задержка 1 секунда перед перезапуском
     }
@@ -212,6 +264,12 @@ class CronManager {
       this.healthCheckInterval = null
       console.log('[CRON_MANAGER] Мониторинг здоровья задач остановлен')
     }
+
+    if (this.dbHealthCheckInterval) {
+      clearInterval(this.dbHealthCheckInterval)
+      this.dbHealthCheckInterval = null
+      console.log('[CRON_MANAGER] Мониторинг здоровья БД остановлен')
+    }
   }
 
   // Получение статистики
@@ -220,12 +278,13 @@ class CronManager {
       totalJobs: this.jobs.size,
       runningJobs: 0,
       failedJobs: 0,
+      dbHealthy: this.isDbHealthy,
       lastCheck: new Date(),
     }
 
     for (const [name, status] of this.jobStatus) {
       if (status.isRunning) stats.runningJobs++
-      if (status.errorCount > 0) stats.failedJobs++
+      if (status.consecutiveFailures > 0) stats.failedJobs++
     }
 
     return stats

@@ -11,8 +11,7 @@ const CallsSettingsUsers = () => {
   const [isLoading, setLoading] = useState(true)
   const { toggleAppRestart } = callsNotificationStore()
   const [showMissedCallsEmployee, setShowMissedCallsEmployee] = useState(true)
-  const [showAcceptedCallsEmployee, setShowAcceptedCallsEmployee] =
-    useState(true)
+  const [showAcceptedCallsEmployee, setShowAcceptedCallsEmployee] = useState(true)
   const [showCallMissedTg, setShowCallMissedTg] = useState(false) // Новое состояние для Telegram
   const [showRemindersCalls, setShowRemindersCalls] = useState(false)
 
@@ -30,18 +29,12 @@ const CallsSettingsUsers = () => {
           const acceptedResponse = await axios.get(
             `${API_BASE_URL}5004/api/calls-settings-accepted/${userId}`
           )
-          const tgResponse = await axios.get(
-            `${API_BASE_URL}5004/api/calls-settings-tg/${userId}`
-          ) // Запрос для нового поля
+          const tgResponse = await axios.get(`${API_BASE_URL}5004/api/calls-settings-tg/${userId}`) // Запрос для нового поля
           const remindersResponse = await axios.get(
             `${API_BASE_URL}5004/api/calls-settings-reminders/${userId}` // Запрос для нового поля
           )
-          setShowMissedCallsEmployee(
-            missedResponse.data.showMissedCallsEmployee
-          )
-          setShowAcceptedCallsEmployee(
-            acceptedResponse.data.showAcceptedCallsEmployee
-          )
+          setShowMissedCallsEmployee(missedResponse.data.showMissedCallsEmployee)
+          setShowAcceptedCallsEmployee(acceptedResponse.data.showAcceptedCallsEmployee)
           setShowCallMissedTg(tgResponse.data.showCallMissedTg) // Установка нового значения
           setShowRemindersCalls(remindersResponse.data.showRemindersCalls)
         } catch (error) {
@@ -103,12 +96,7 @@ const CallsSettingsUsers = () => {
           height: '100vh',
         }}
       >
-        <CircularProgress
-          className="progress"
-          color="primary"
-          size={50}
-          variant="indeterminate"
-        />
+        <CircularProgress className="progress" color="primary" size={50} variant="indeterminate" />
       </div>
     )
   }
@@ -125,9 +113,7 @@ const CallsSettingsUsers = () => {
             checked={showMissedCallsEmployee}
             onChange={() => setShowMissedCallsEmployee((prev) => !prev)}
           />
-          <span>
-            Показывать пропущенные звонки от сотрудников внутри компании
-          </span>
+          <span>Показывать пропущенные звонки от сотрудников внутри компании</span>
         </label>
         <label>
           <input
@@ -135,10 +121,7 @@ const CallsSettingsUsers = () => {
             checked={showAcceptedCallsEmployee}
             onChange={() => setShowAcceptedCallsEmployee((prev) => !prev)}
           />
-          <span>
-            {' '}
-            Показывать принятые звонки от сотрудников внутри компании{' '}
-          </span>
+          <span> Показывать принятые звонки от сотрудников внутри компании </span>
         </label>
         <label>
           <h4>Параметры отображения звонков и уведомлений для Telegramm</h4>
@@ -151,18 +134,14 @@ const CallsSettingsUsers = () => {
             >
               Написать в бота https://t.me/svarog_notifications_bot{' '}
             </a>{' '}
-            <span> Запуск чат-бота:</span>{' '}
-            <span className="command">/start</span>
+            <span> Запуск чат-бота:</span> <span className="command">/start</span>
           </p>
           <input
             type="checkbox"
             checked={showCallMissedTg}
             onChange={() => setShowCallMissedTg((prev) => !prev)}
           />
-          <span>
-            {' '}
-            Отображать уведомления пропущенных звонков в чатах Телеграмм{' '}
-          </span>
+          <span> Отображать уведомления пропущенных звонков в чатах Телеграмм </span>
           <PiTelegramLogoLight
             title="При включении данной функции необходимо добавить чат-бот в Телеграмме ..."
             className="icon icon-puls"
@@ -170,8 +149,7 @@ const CallsSettingsUsers = () => {
           />{' '}
           <span>
             <p>
-              (Настройка доступна из чата{' '}
-              <span className="command">/пропущенные - </span>,{' '}
+              (Настройка доступна из чата <span className="command">/пропущенные - </span>,{' '}
               <span className="command">/пропущенные +</span>, )
             </p>
           </span>
@@ -183,9 +161,7 @@ const CallsSettingsUsers = () => {
             checked={showRemindersCalls}
             onChange={() => setShowRemindersCalls((prev) => !prev)}
           />
-          <span>
-            Отображать напоминания в чат-бот для уведомлений о звонках
-          </span>
+          <span>Отображать напоминания в чат-бот для уведомлений о звонках</span>
         </label>
       </div>
 

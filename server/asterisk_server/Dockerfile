@@ -1,12 +1,24 @@
-# Используйте базовый образ
-FROM debian:latest
+FROM node:18-alpine
 
-# Установите Asterisk и его зависимости
-RUN apt-get update && \
-    apt-get install -y asterisk
+# Устанавливаем рабочую директорию
+WORKDIR /app
 
-# Откройте порты Asterisk
-EXPOSE 5038 5060
+# Копируем package.json и package-lock.json
+COPY package*.json ./
 
-# Запустите Asterisk
-CMD ["asterisk", "-f"]
+# Устанавливаем зависимости
+RUN npm ci --only=production
+
+# Копируем исходный код
+COPY . .
+
+# Создаем пользователя для безопасности
+RUN addgroup -g 1001 -S nodejs
+RUN adduser -S nodejs -u 1001
+USER nodejs
+
+# Открываем порт
+EXPOSE 5004
+
+# Команда запуска
+CMD ["npm", "start"]

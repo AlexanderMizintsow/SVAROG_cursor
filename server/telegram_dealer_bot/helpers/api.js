@@ -17,13 +17,18 @@ const setTimeoutPromise = promisify(setTimeout)
 async function runWithTimeout(fn, timeoutMs, taskName) {
   let timeout
   let isCompleted = false
+  let abortController = null
 
   try {
+    // Создаем AbortController для возможности отмены операции
+    abortController = new AbortController()
+
     const taskPromise = fn()
     const timeoutPromise = new Promise((_, reject) => {
       timeout = setTimeout(() => {
         if (!isCompleted) {
           isCompleted = true
+          abortController.abort() // Отменяем операцию
           reject(new Error(`Таймаут выполнения задачи ${taskName} (${timeoutMs}ms)`))
         }
       }, timeoutMs)
@@ -38,6 +43,10 @@ async function runWithTimeout(fn, timeoutMs, taskName) {
   } finally {
     if (timeout) {
       clearTimeout(timeout)
+    }
+    // Очищаем все pending операции
+    if (abortController && !abortController.signal.aborted) {
+      abortController.abort()
     }
   }
 }

@@ -7,13 +7,18 @@ const { createReminder } = require('../../helpers/api')
 async function runWithTimeout(fn, timeoutMs, taskName) {
   let timeout
   let isCompleted = false
+  let abortController = null
 
   try {
+    // Создаем AbortController для возможности отмены операции
+    abortController = new AbortController()
+
     const taskPromise = fn()
     const timeoutPromise = new Promise((_, reject) => {
       timeout = setTimeout(() => {
         if (!isCompleted) {
           isCompleted = true
+          abortController.abort() // Отменяем операцию
           reject(new Error(`Таймаут выполнения задачи ${taskName} (${timeoutMs}ms)`))
         }
       }, timeoutMs)
@@ -29,11 +34,15 @@ async function runWithTimeout(fn, timeoutMs, taskName) {
     if (timeout) {
       clearTimeout(timeout)
     }
+    // Очищаем все pending операции
+    if (abortController && !abortController.signal.aborted) {
+      abortController.abort()
+    }
   }
 }
 
-// Функция для получения заказов 1С (тестовая версия)
-async function getOrders1C(sScan, testMode = true) {
+// Функция для получения заказов 1С
+async function getOrders1C(sScan, testMode = false) {
   if (testMode) {
     console.log('[TEST] Возвращаем тестовые данные для заказов 1С')
     return Promise.resolve([
@@ -351,7 +360,7 @@ async function processOrders1C(bot) {
     console.log('[ORDERS_1C] Начало обработки заказов 1С...')
 
     // Получение заказов
-    const orders = await getOrders1C('V0O', false) // true для тестового режима
+    const orders = await getOrders1C('V0O', false) // false для рабочего режима
     console.log(`[ORDERS_1C] Получено заказов: ${orders.length}`)
 
     if (orders.length === 0) {

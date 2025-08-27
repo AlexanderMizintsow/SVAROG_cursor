@@ -21,10 +21,7 @@ import Toastify from 'toastify-js'
 import { API_BASE_URL } from '../../../config'
 import './scheduleCallModal.scss'
 
-const CustomDateInput = forwardRef(function CustomDateInput(
-  { value, onClick },
-  ref
-) {
+const CustomDateInput = forwardRef(function CustomDateInput({ value, onClick }, ref) {
   return (
     <Button variant="outlined" onClick={onClick} ref={ref}>
       {value || 'Выберите дату и время'}
@@ -71,17 +68,11 @@ const ScheduleCallModal = ({
     name:
       employee.user_id === userData.id
         ? 'Мое напоминание'
-        : formatEmployeeName(
-            employee.last_name,
-            employee.first_name,
-            employee.middle_name
-          ),
+        : formatEmployeeName(employee.last_name, employee.first_name, employee.middle_name),
   }))
 
   const formatDateForSQL = (date) => {
-    const localDate = new Date(
-      date.getTime() - date.getTimezoneOffset() * 60000
-    )
+    const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000)
     return localDate.toISOString().slice(0, 19).replace('T', ' ')
   }
 
@@ -198,9 +189,7 @@ const ScheduleCallModal = ({
 
           {/* Селект для выбора сотрудника */}
           <FormControl fullWidth margin="normal">
-            <InputLabel id="employee-select-label">
-              Выберите сотрудника
-            </InputLabel>
+            <InputLabel id="employee-select-label">Выберите сотрудника</InputLabel>
             <Select
               labelId="employee-select-label"
               id="employee-select"

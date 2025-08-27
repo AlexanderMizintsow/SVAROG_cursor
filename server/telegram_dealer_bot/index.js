@@ -2,7 +2,7 @@
 const express = require('express')
 const cors = require('cors')
 const TelegramBot = require('node-telegram-bot-api')
-const dbPool = require('./database/db')
+const { pool: dbPool, checkPoolHealth } = require('./database/db')
 const authRoutes = require('./routes/auth')
 const multer = require('multer')
 const axios = require('axios') // Импорт axios
@@ -59,8 +59,9 @@ if (orders1cJobs.lateResponseJob) {
   cronJobs.orders1c_late_response = orders1cJobs.lateResponseJob
 }
 
-// Запуск мониторинга здоровья cron-задач
+// Запуск мониторинга здоровья cron-задач и БД
 cronManager.startHealthCheck()
+cronManager.startDbHealthCheck()
 
 // Добавляем endpoint для мониторинга cron-задач
 app.get('/api/cron/status', (req, res) => {
@@ -130,10 +131,20 @@ app.post('/api/cron/:action', (req, res) => {
           message: 'Все cron-задачи запущены',
         })
         break
+      case 'restart':
+        cronManager.stopAllJobs()
+        setTimeout(() => {
+          cronManager.startAllJobs()
+        }, 1000)
+        res.json({
+          success: true,
+          message: 'Все cron-задачи перезапущены',
+        })
+        break
       default:
         res.status(400).json({
           success: false,
-          error: 'Неизвестное действие. Используйте "stop" или "start"',
+          error: 'Неизвестное действие. Используйте "stop", "start" или "restart"',
         })
     }
   } catch (error) {
@@ -141,6 +152,61 @@ app.post('/api/cron/:action', (req, res) => {
     res.status(500).json({
       success: false,
       error: 'Ошибка выполнения действия с cron-задачами',
+    })
+  }
+})
+
+// Endpoint для диагностики и исправления проблем
+app.post('/api/cron/diagnose', async (req, res) => {
+  try {
+    const results = {
+      timestamp: new Date().toISOString(),
+      actions: [],
+      status: {},
+    }
+
+    // Проверяем здоровье БД
+    try {
+      const dbHealthy = await checkPoolHealth()
+      results.status.dbHealthy = dbHealthy
+      results.actions.push(`Проверка БД: ${dbHealthy ? 'OK' : 'FAILED'}`)
+    } catch (error) {
+      results.status.dbHealthy = false
+      results.actions.push(`Проверка БД: ERROR - ${error.message}`)
+    }
+
+    // Получаем статус всех задач
+    results.status.jobs = cronManager.getAllJobsStatus()
+    results.actions.push('Получен статус всех CRON задач')
+
+    // Проверяем зависшие задачи
+    const now = new Date()
+    let stuckJobs = 0
+    for (const [name, status] of Object.entries(results.status.jobs)) {
+      if (status.isRunning && status.lastRun) {
+        const runningTime = now.getTime() - new Date(status.lastRun).getTime()
+        if (runningTime > 30 * 60 * 1000) {
+          // 30 минут
+          stuckJobs++
+          cronManager.restartJob(name)
+          results.actions.push(`Перезапущена зависшая задача: ${name}`)
+        }
+      }
+    }
+
+    if (stuckJobs > 0) {
+      results.actions.push(`Обнаружено и исправлено зависших задач: ${stuckJobs}`)
+    }
+
+    res.json({
+      success: true,
+      data: results,
+    })
+  } catch (error) {
+    console.error('[API][CRON_DIAGNOSE] Ошибка диагностики:', error)
+    res.status(500).json({
+      success: false,
+      error: 'Ошибка диагностики cron-задач',
     })
   }
 })
@@ -335,6 +401,24 @@ process.on('SIGTERM', () => {
 process.on('SIGINT', () => {
   console.log('Получен SIGINT. Остановка задач...')
   gracefulShutdown()
+})
+
+// Обработка необработанных ошибок
+process.on('uncaughtException', (error) => {
+  console.error('[UNCAUGHT_EXCEPTION] Необработанная ошибка:', error)
+  console.error(error.stack)
+
+  // Логируем ошибку и продолжаем работу
+  console.log('[UNCAUGHT_EXCEPTION] Продолжаем работу после необработанной ошибки')
+})
+
+// Обработка необработанных отклонений промисов
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('[UNHANDLED_REJECTION] Необработанное отклонение промиса:', reason)
+  console.error('Промис:', promise)
+
+  // Логируем ошибку и продолжаем работу
+  console.log('[UNHANDLED_REJECTION] Продолжаем работу после необработанного отклонения')
 })
 
 // Функция для корректного завершения работы

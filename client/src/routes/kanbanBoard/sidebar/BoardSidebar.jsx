@@ -23,10 +23,7 @@ const BoardSidebar = ({
   const [showOverdueImplementer, setShowOverdueImplementer] = useState(false)
   const [loading, setLoading] = useState(true)
   const roleConfirm =
-    user &&
-    ['Администратор', 'Руководитель отдела', 'Директор'].includes(
-      user?.role_name
-    )
+    user && ['Администратор', 'Руководитель отдела', 'Директор'].includes(user?.role_name)
 
   useEffect(() => {
     const fetchSettings = async () => {
@@ -54,12 +51,9 @@ const BoardSidebar = ({
       try {
         // Обновляем состояние локально
         setShowOverdueNotification((prev) => !prev)
-        await axios.post(
-          `${API_BASE_URL}5004/api/settings-overdue-notification-update/${userId}`,
-          {
-            showOverdueNotification: !showOverdueNotification,
-          }
-        )
+        await axios.post(`${API_BASE_URL}5004/api/settings-overdue-notification-update/${userId}`, {
+          showOverdueNotification: !showOverdueNotification,
+        })
       } catch (error) {
         console.error('Ошибка сохранения настроек:', error)
       }
@@ -102,16 +96,10 @@ const BoardSidebar = ({
           {isEmployeeListOpen ? 'Скрыть сотрудников' : 'Мои сотрудники'}
         </button>
         <div
-          className={`employee-list-container ${
-            isEmployeeListOpen ? 'open' : ''
-          }`}
+          className={`employee-list-container ${isEmployeeListOpen ? 'open' : ''}`}
           style={{ pointerEvents: isContextMenuOpen ? 'none' : 'auto' }}
         >
-          <ul
-            className={`employee-list ${
-              isContextMenuOpen ? 'employee-list-none' : ''
-            }`}
-          >
+          <ul className={`employee-list ${isContextMenuOpen ? 'employee-list-none' : ''}`}>
             {/*employees*/}
             {employeeList.map((employee) => {
               const employeeReminders = reminders.filter(
@@ -122,9 +110,7 @@ const BoardSidebar = ({
                 <li
                   key={employee.user_id}
                   className={`employee-item ${
-                    selectedEmployeeId === employee.user_id
-                      ? 'employee-list-selected'
-                      : ''
+                    selectedEmployeeId === employee.user_id ? 'employee-list-selected' : ''
                   }`}
                   onClick={() => handleEmployeeClick(employee.user_id)}
                 >
@@ -133,9 +119,7 @@ const BoardSidebar = ({
                     <span className="notification-contain-block">
                       {employeeReminders.length ? (
                         <span className="notification-container">
-                          {
-                            <IoNotificationsOffOutline className="notification-reminder" />
-                          }
+                          {<IoNotificationsOffOutline className="notification-reminder" />}
                           <span className="notification-reminder-count">
                             {employeeReminders.length}
                           </span>
@@ -192,8 +176,7 @@ const BoardSidebar = ({
                   onChange={handleToggleOverdueImplementer}
                 />
                 <span>
-                  Сообщать в чат-бот о просроченных уведомлениях подчиненных
-                  сотрудников отдела
+                  Сообщать в чат-бот о просроченных уведомлениях подчиненных сотрудников отдела
                 </span>
               </label>
             )}

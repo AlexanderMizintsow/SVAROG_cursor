@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  crm-calls-server:
+    build:
+      context: ./server/crm-calls-server
+      dockerfile: Dockerfile
+    container_name: crm-calls-server
+    ports:
+      - "5004:5004"
+    environment:
+      - NODE_ENV=production
+      - PORT=5004
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=Svarog
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+    depends_on:
+      - postgres
+    networks:
+      - svarog-network
+    restart: unless-stopped
+    volumes:
+      - ./logs/crm:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5004/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  asterisk-server:
+    build:
+      context: ./server/asterisk_server
+      dockerfile: Dockerfile
+    container_name: asterisk-server
+    ports:
+      - "5038:5038"
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=Svarog
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - AMI_HOST=192.168.57.165
+      - AMI_PORT=5038
+      - AMI_USER=ats
+      - AMI_PASSWORD=S2s14q98svf32a
+    depends_on:
+      - postgres
+      - crm-calls-server
+    networks:
+      - svarog-network
+    restart: unless-stopped
+    volumes:
+      - ./logs/asterisk:/app/logs
+
+networks:
+  svarog-network:
+    external: true
+
+volumes:
+  crm-logs:
+  asterisk-logs:
